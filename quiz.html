@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Final | Capacitação Digital</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .resultado { display:none; text-align:center; padding:40px; }
+    .resultado .nota { font-size:72px; font-weight:700; color:var(--azul); }
+    .resultado p { font-size:22px; color:var(--texto-leve); margin:16px 0; }
+    .feedback { font-size:18px; margin-top:12px; padding:12px 16px; border-radius:8px; display:none; }
+    .feedback.certa { background:#eafaf1; color:var(--verde); border:1px solid var(--verde-claro); }
+    .feedback.errada { background:#fdedec; color:#c0392b; border:1px solid #e74c3c; }
+    .nav-quiz { display:flex; gap:16px; margin-top:28px; flex-wrap:wrap; }
+    .btn-disabled { opacity:0.5; pointer-events:none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">
+    <span>🧓 Inclusão Digital<br><small style="font-size:14px;font-weight:400;">Franco da Rocha/SP</small></span>
+  </a>
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="modulo-govbr.html">Gov.br</a>
+    <a href="modulo-inss.html">INSS</a>
+    <a href="modulo-saude.html">Saúde Digital</a>
+    <a href="quiz.html">Quiz</a>
+  </nav>
+</header>
+
+<div class="modulo-header" style="background:linear-gradient(135deg,#7d3c98,#a569bd);">
+  <h1>🧩 Quiz Final</h1>
+  <p>Teste o que você aprendeu nos 3 módulos!</p>
+</div>
+
+<div class="modulo-content">
+
+  <!-- PROGRESSO -->
+  <div style="margin-bottom:8px;display:flex;justify-content:space-between;font-size:17px;color:var(--texto-leve);">
+    <span id="labelPergunta">Pergunta 1 de 9</span>
+    <span id="labelAcertos">Acertos: 0</span>
+  </div>
+  <div class="progresso-bar">
+    <div class="fill" id="barraProgresso" style="width:11%;"></div>
+  </div>
+
+  <!-- QUIZ BOX -->
+  <div class="quiz-box" id="quizBox">
+    <h3 id="perguntaTexto"></h3>
+    <div id="opcoesContainer"></div>
+    <div class="feedback" id="feedbackBox"></div>
+    <div class="nav-quiz">
+      <button class="btn btn-disabled" id="btnProximo" onclick="proximaPergunta()">Próxima →</button>
+    </div>
+  </div>
+
+  <!-- RESULTADO FINAL -->
+  <div class="quiz-box resultado" id="resultadoBox">
+    <div style="font-size:64px;margin-bottom:16px;">🏆</div>
+    <div class="nota" id="notaFinal"></div>
+    <p id="mensagemFinal"></p>
+    <p style="font-size:17px;color:var(--texto-leve);">Você concluiu o quiz da Capacitação Digital para Idosos de Franco da Rocha/SP!</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:28px;">
+      <button class="btn btn-amarelo" onclick="reiniciarQuiz()">🔄 Tentar Novamente</button>
+      <a href="index.html" class="btn">🏠 Voltar ao Início</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <strong>Capacitação Digital para Idosos – Franco da Rocha/SP</strong><br>
+  Atividade Extensionista II · CST em Análise e Desenvolvimento de Sistemas · UNINTER<br>
+  Desenvolvido por Lucas Zorzenan Monje Ferreira | RU 4667956 · 2025
+</footer>
+
+<script>
+const perguntas = [
+  {
+    texto: "O que é o Gov.br?",
+    opcoes: [
+      "Uma rede social do governo",
+      "Um portal com mais de 4.000 serviços do governo federal",
+      "Um banco digital do governo",
+      "Um aplicativo para pagar contas"
+    ],
+    correta: 1,
+    explicacao: "✅ Correto! O Gov.br é o portal oficial do governo federal com acesso a mais de 4.000 serviços públicos."
+  },
+  {
+    texto: "O que você precisa para criar uma conta no Gov.br?",
+    opcoes: [
+      "Título de eleitor e senha",
+      "Apenas o número do celular",
+      "CPF e uma forma de verificar sua identidade",
+      "Carteira de motorista e passaporte"
+    ],
+    correta: 2,
+    explicacao: "✅ Correto! Para criar conta no Gov.br você precisa do CPF e de uma forma de verificar sua identidade (como banco ou reconhecimento facial)."
+  },
+  {
+    texto: "Como se chama o aplicativo do governo para consultar benefícios do INSS?",
+    opcoes: [
+      "INSS Fácil",
+      "Meu INSS",
+      "Gov INSS",
+      "Previdência Digital"
+    ],
+    correta: 1,
+    explicacao: "✅ Correto! O aplicativo 'Meu INSS' é onde você consulta aposentadoria, extrato e agenda serviços do INSS."
+  },
+  {
+    texto: "Onde você pode baixar o aplicativo 'Meu INSS' no celular?",
+    opcoes: [
+      "No site do governo apenas",
+      "Na Play Store (Android) ou App Store (iPhone)",
+      "Não existe versão para celular",
+      "Em uma agência do INSS"
+    ],
+    correta: 1,
+    explicacao: "✅ Correto! O Meu INSS está disponível gratuitamente na Play Store (Android) e na App Store (iPhone)."
+  },
+  {
+    texto: "O que é o Conecte SUS?",
+    opcoes: [
+      "Um plano de saúde gratuito",
+      "O aplicativo oficial do Ministério da Saúde para acessar histórico de saúde",
+      "Um serviço de consulta online com médico",
+      "Um programa de desconto em farmácias"
+    ],
+    correta: 1,
+    explicacao: "✅ Correto! O Conecte SUS é o aplicativo oficial do Ministério da Saúde, onde você acessa vacinação, atendimentos e exames."
+  },
+  {
+    texto: "Você pode acessar sua Carteira de Vacinação pelo celular?",
+    opcoes: [
+      "Não, só a carteirinha de papel é válida",
+      "Sim, pelo aplicativo Conecte SUS com conta Gov.br",
+      "Sim, mas precisa ir ao posto de saúde primeiro",
+      "Não, a vacinação digital ainda não existe"
+    ],
+    correta: 1,
+    explicacao: "✅ Correto! Pelo Conecte SUS você acessa sua Carteira Nacional de Vacinação Digital, que é aceita no lugar da carteirinha de papel."
+  },
+  {
+    texto: "O que é o programa Farmácia Popular?",
+    opcoes: [
+      "Um aplicativo para agendar consultas",
+      "Um programa que oferece medicamentos gratuitos ou com até 90% de desconto",
+      "Um plano de saúde privado",
+      "Um serviço de entrega de remédios em casa"
+    ],
+    correta: 1,
+    explicacao: "✅ Correto! A Farmácia Popular oferece medicamentos gratuitos ou com até 90% de desconto para quem tem conta Gov.br e receita médica."
+  },
+  {
+    texto: "Qual dessas informações você NUNCA deve compartilhar?",
+    opcoes: [
+      "Seu nome completo",
+      "Sua data de nascimento",
+      "Sua senha do Gov.br",
+      "Seu número de CPF"
+    ],
+    correta: 2,
+    explicacao: "✅ Correto! Nunca compartilhe sua senha com ninguém. Nenhum funcionário do governo pede senha por telefone ou WhatsApp."
+  },
+  {
+    texto: "Como você pode emitir uma Declaração de Benefício do INSS?",
+    opcoes: [
+      "Somente presencialmente na agência",
+      "Pelo aplicativo Meu INSS, após entrar com a conta Gov.br",
+      "Pedindo a um familiar que trabalhe no governo",
+      "Não é possível emitir de forma digital"
+    ],
+    correta: 1,
+    explicacao: "✅ Correto! Pelo Meu INSS você emite a Declaração de Benefício em PDF gratuitamente, sem precisar ir à agência."
+  }
+];
+
+let atual = 0;
+let acertos = 0;
+let respondida = false;
+
+function renderPergunta() {
+  const p = perguntas[atual];
+  document.getElementById('perguntaTexto').textContent = p.texto;
+  document.getElementById('labelPergunta').textContent = `Pergunta ${atual + 1} de ${perguntas.length}`;
+  document.getElementById('barraProgresso').style.width = `${((atual) / perguntas.length) * 100}%`;
+
+  const cont = document.getElementById('opcoesContainer');
+  cont.innerHTML = '';
+  p.opcoes.forEach((op, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opcao';
+    btn.textContent = op;
+    btn.onclick = () => responder(i);
+    cont.appendChild(btn);
+  });
+
+  document.getElementById('feedbackBox').style.display = 'none';
+  document.getElementById('feedbackBox').className = 'feedback';
+  document.getElementById('btnProximo').className = 'btn btn-disabled';
+  respondida = false;
+}
+
+function responder(idx) {
+  if (respondida) return;
+  respondida = true;
+
+  const p = perguntas[atual];
+  const botoes = document.querySelectorAll('.opcao');
+  const fb = document.getElementById('feedbackBox');
+
+  botoes.forEach(b => b.onclick = null);
+
+  if (idx === p.correta) {
+    acertos++;
+    botoes[idx].classList.add('certa');
+    fb.textContent = p.explicacao;
+    fb.className = 'feedback certa';
+  } else {
+    botoes[idx].classList.add('errada');
+    botoes[p.correta].classList.add('certa');
+    fb.textContent = `❌ Não foi dessa vez! ${p.explicacao}`;
+    fb.className = 'feedback errada';
+  }
+
+  fb.style.display = 'block';
+  document.getElementById('labelAcertos').textContent = `Acertos: ${acertos}`;
+  document.getElementById('btnProximo').className = atual < perguntas.length - 1 ? 'btn' : 'btn btn-amarelo';
+  document.getElementById('btnProximo').textContent = atual < perguntas.length - 1 ? 'Próxima →' : 'Ver Resultado 🏆';
+}
+
+function proximaPergunta() {
+  if (!respondida) return;
+  atual++;
+  if (atual < perguntas.length) {
+    renderPergunta();
+  } else {
+    mostrarResultado();
+  }
+}
+
+function mostrarResultado() {
+  document.getElementById('quizBox').style.display = 'none';
+  document.getElementById('labelPergunta').style.display = 'none';
+  document.getElementById('labelAcertos').style.display = 'none';
+  document.querySelector('.progresso-bar').style.display = 'none';
+
+  const res = document.getElementById('resultadoBox');
+  res.style.display = 'block';
+
+  const pct = Math.round((acertos / perguntas.length) * 100);
+  document.getElementById('notaFinal').textContent = `${acertos}/${perguntas.length} (${pct}%)`;
+
+  let msg = '';
+  if (pct >= 90) msg = '🌟 Excelente! Você arrasou! Está pronto para usar os serviços digitais do governo.';
+  else if (pct >= 70) msg = '👍 Muito bem! Você aprendeu bastante. Revise os módulos para tirar 100%!';
+  else if (pct >= 50) msg = '📚 Bom começo! Recomendamos rever os módulos e tentar novamente.';
+  else msg = '💪 Não desanime! Volte aos módulos e estude com calma. Você consegue!';
+
+  document.getElementById('mensagemFinal').textContent = msg;
+}
+
+function reiniciarQuiz() {
+  atual = 0; acertos = 0;
+  document.getElementById('quizBox').style.display = 'block';
+  document.getElementById('resultadoBox').style.display = 'none';
+  document.getElementById('labelPergunta').style.display = '';
+  document.getElementById('labelAcertos').style.display = '';
+  document.querySelector('.progresso-bar').style.display = '';
+  document.getElementById('labelAcertos').textContent = 'Acertos: 0';
+  renderPergunta();
+}
+
+renderPergunta();
+</script>
+
+</body>
+</html>
